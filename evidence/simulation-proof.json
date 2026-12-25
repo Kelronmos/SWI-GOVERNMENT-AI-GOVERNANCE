@@ -1,0 +1,22 @@
+{
+  "proof_type": "SYNTHETIC_GOVERNANCE_SIMULATION",
+  "run_count": 1,
+  "request_id": "SWI-GOV-SIM-0001",
+  "decision": "ADMITTED",
+  "state": "ADMISSION_RECORDED_NO_EXECUTION",
+  "ledger_sequence": 1,
+  "ledger_record_hash": "d145182f88c89e0b47d41ea3f0c9bd4a1de1a169d1301c818639fb628c014760",
+  "ledger_verification": {
+    "valid": true,
+    "event_count": 1,
+    "last_hash": "d145182f88c89e0b47d41ea3f0c9bd4a1de1a169d1301c818639fb628c014760",
+    "error": null
+  },
+  "external_action_performed": false,
+  "production_authorized": false,
+  "limitations": [
+    "Synthetic inputs only; no government data or identity was accessed.",
+    "No API, network integration, payment, public service, or external action was invoked.",
+    "This proof establishes only the recorded local simulation, not production readiness."
+  ]
+}

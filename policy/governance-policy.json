@@ -1,0 +1,36 @@
+{
+  "policy_id": "SWI-GOV-AI-BASELINE-0.1.0",
+  "mode": "SIMULATION_ONLY",
+  "production_authorized": false,
+  "automatic_execution": false,
+  "live_simulation_execution": "NOT_AUTHORIZED",
+  "roles": {
+    "JOE": "Human verification, approval, rejection, and escalation; approval must be explicit.",
+    "ALITA": "Checks execution preconditions and integrity; cannot grant human authority.",
+    "KERNEL": "Controls state transitions; cannot manufacture evidence or approval.",
+    "FIREFLY": "Alerts only; cannot authorize.",
+    "CEK": "Reconciles evidence only; cannot authorize.",
+    "COMMONSENSE": "Provides lessons and context; cannot authorize.",
+    "S9_LEDGER": "Preserves ordered evidence events and failed cycles; never erases history."
+  },
+  "invariants": [
+    "DATA != EVIDENCE != ADMISSION != AUTHORIZATION != ACTION",
+    "UNKNOWN != FALSE",
+    "MATCH != PERMIT != EXECUTE",
+    "TESTED != PROVEN",
+    "PROVEN != SEALED",
+    "SEALED != PRODUCTION_AUTHORIZED",
+    "CI_GREEN != SWI_AUTHORIZED",
+    "Authority travels with admission.",
+    "No automatic resumption after a blocked or failed cycle."
+  ],
+  "minimum_admission_requirements": [
+    "request_id", "purpose", "evidence_id", "verified_evidence",
+    "explicit_JOE_approval", "authority_scope", "requested_action"
+  ],
+  "prohibited_in_v0_1": [
+    "Government-system connections", "Live personal or citizen data", "Payments",
+    "Public-service changes", "External API calls", "Autonomous execution",
+    "Production deployment or authorization"
+  ]
+}
